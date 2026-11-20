@@ -62,7 +62,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     website: 'https://lnkd.in/ghK3yN3Q',
     phone: '+91 8639822946',
     whatsapp: 'https://wa.me/918639822946',
-    photo: 'assets/rakesh1.jpeg',
+    photo: 'assets/rakesh_passphoto.png',
     resume: 'assets/Resume.pdf',
     coverLetter: 'assets/Cover_Letter.pdf'
   };
@@ -100,7 +100,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   /** Lines rendered inside the hero "code editor" panel — the page's signature element. */
   terminalLines = [
     { key: 'const', text: "developer.name = 'Rakesh Dhobila';" },
-    { key: 'const', text: "developer.stack = ['Angular', 'TypeScript', 'JavaScript', 'Node.js', MongoDB];" },
+    { key: 'const', text: "developer.stack = ['Angular', 'TypeScript', 'JavaScript', 'Node.js', 'MongoDB'];" },
     { key: 'const', text: 'developer.experience = "3+ years";' },
     { key: 'fn', text: 'developer.buildSomethingGreat();' }
   ];

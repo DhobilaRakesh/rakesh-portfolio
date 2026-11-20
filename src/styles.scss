@@ -5,30 +5,39 @@
    ========================================================================== */
 
 :root {
-  /* Surfaces */
-  --bg: #0a0e1a;
-  --bg-soft: #0d1220;
-  --surface: #121729;
-  --surface-2: #161c33;
-  --surface-hover: #1a2138;
-  --border: rgba(148, 163, 196, 0.14);
-  --border-strong: rgba(148, 163, 196, 0.26);
+  /* Surfaces — layered slate, each step a touch lighter so blocks read as
+     clean, separate cards without heavy borders */
+  --bg: #0b1120;
+  --bg-soft: #0f172a;
+  --surface: #131c31;
+  --surface-2: #19243d;
+  --surface-hover: #1e2b48;
+  --border: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.28);
 
-  /* Text */
-  --text: #e8eaf3;
-  --text-muted: #9aa3c0;
-  --text-faint: #6b7393;
+  /* Text (all pass WCAG AA on --surface) */
+  --text: #f1f5f9;
+  --text-muted: #b4bfd1;
+  --text-faint: #8393ad;
 
-  /* Accents */
-  --amber: #f2a94b;
-  --amber-soft: rgba(242, 169, 75, 0.14);
-  --copper: #e8785c;
-  --teal: #4fd8c4;
-  --teal-soft: rgba(79, 216, 196, 0.14);
-  --accent-gradient: linear-gradient(120deg, #f2a94b 0%, #e8785c 100%);
+  /* Accents — trustworthy indigo-blue primary, fresh cyan secondary */
+  --primary: #6366f1;
+  --primary-hover: #7a7df5;
+  --primary-soft: rgba(99, 102, 241, 0.16);
+  --cyan: #38bdf8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+  --on-accent: #ffffff;
+
+  /* Legacy aliases so existing rules pick up the new palette */
+  --amber: var(--primary-hover);
+  --amber-soft: var(--primary-soft);
+  --teal: var(--cyan);
+  --teal-soft: var(--cyan-soft);
 
   /* Status */
-  --ok: #4fd8a7;
+  --ok: #34d399;
+  --ok-soft: rgba(52, 211, 153, 0.12);
 
   /* Type */
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
@@ -38,7 +47,10 @@
   /* Shape / motion */
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.35), 0 1px 1px rgba(2, 6, 23, 0.2);
+  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.4), 0 8px 24px -8px rgba(2, 6, 23, 0.5);
+  --shadow-hover: 0 2px 4px rgba(2, 6, 23, 0.4), 0 16px 36px -12px rgba(2, 6, 23, 0.65);
+  --shadow-pop: 0 24px 56px -16px rgba(2, 6, 23, 0.7);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -69,10 +81,16 @@ body {
   font-family: var(--font-body);
   color: var(--text);
   background:
-    radial-gradient(circle at 12% -10%, rgba(242, 169, 75, 0.10), transparent 38rem),
-    radial-gradient(circle at 100% 10%, rgba(79, 216, 196, 0.08), transparent 34rem),
+    radial-gradient(circle at 10% -10%, rgba(99, 102, 241, 0.14), transparent 38rem),
+    radial-gradient(circle at 100% 8%, rgba(56, 189, 248, 0.09), transparent 34rem),
     var(--bg);
   -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
 }
 
 a {
@@ -82,7 +100,7 @@ a {
 
 ::selection {
   background: var(--amber-soft);
-  color: var(--amber);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -97,7 +115,7 @@ a {
 }
 
 .card {
-  background: var(--surface);
+  background: linear-gradient(180deg, var(--surface) 0%, #111a2e 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
@@ -111,7 +129,7 @@ a {
   font-size: 12.5px;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: var(--amber);
+  color: var(--cyan);
   text-transform: none;
 }
 
@@ -120,8 +138,8 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--amber);
-  box-shadow: 0 0 0 4px var(--amber-soft);
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px var(--cyan-soft);
 }
 
 .section-title {
@@ -155,18 +173,20 @@ a {
 
 .btn-primary {
   background: var(--accent-gradient);
-  color: #1a1207;
-  box-shadow: 0 14px 30px -10px rgba(242, 169, 75, 0.45);
+  color: var(--on-accent);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4), 0 8px 20px -8px rgba(99, 102, 241, 0.6);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 18px 36px -10px rgba(242, 169, 75, 0.55);
+  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4), 0 12px 26px -8px rgba(99, 102, 241, 0.7);
+  filter: brightness(1.08);
 }
 
 .btn-outline {
-  background: transparent;
+  background: var(--surface);
   border-color: var(--border-strong);
   color: var(--text);
+  box-shadow: var(--shadow-sm);
 }
 
 .btn-outline:hover {
@@ -215,6 +235,6 @@ a {
 
 @media (max-width: 700px) {
   .page {
-    width: min(100% - 24px, 1180px);
+    width: min(100% - 32px, 1180px);
   }
 }
