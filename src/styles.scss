@@ -1,33 +1,34 @@
 /* ==========================================================================
    Design tokens — "Developer Console" theme
-   Deep ink-navy surfaces, warm copper/amber accent, mono accents for a
+   Pale blue surfaces, teal and navy with an orange accent, mono accents for a
    code-native feel. Built for Rakesh Dhobila's Angular portfolio.
    ========================================================================== */
 
 :root {
-  /* Surfaces — layered slate, each step a touch lighter so blocks read as
+  /* Surfaces — layered white and pale blue so blocks read as
      clean, separate cards without heavy borders */
-  --bg: #0b1120;
-  --bg-soft: #0f172a;
-  --surface: #131c31;
-  --surface-2: #19243d;
-  --surface-hover: #1e2b48;
-  --border: rgba(148, 163, 184, 0.14);
-  --border-strong: rgba(148, 163, 184, 0.28);
+  --bg: #d8e9f4;
+  --bg-soft: #e6f1f7;
+  --surface: #ffffff;
+  --surface-2: #f0f6fa;
+  --surface-hover: #e3eff6;
+  --border: rgba(10, 70, 88, 0.14);
+  --border-strong: rgba(10, 70, 88, 0.28);
 
   /* Text (all pass WCAG AA on --surface) */
-  --text: #f1f5f9;
-  --text-muted: #b4bfd1;
-  --text-faint: #8393ad;
+  --text: #0e2a35;
+  --text-muted: #3a535e;
+  --text-faint: #4f6772;
 
-  /* Accents — trustworthy indigo-blue primary, fresh cyan secondary */
-  --primary: #6366f1;
-  --primary-hover: #7a7df5;
-  --primary-soft: rgba(99, 102, 241, 0.16);
-  --cyan: #38bdf8;
-  --cyan-soft: rgba(56, 189, 248, 0.14);
-  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+  /* Accents — teal primary, navy and orange secondary */
+  --primary: #0a7089;
+  --primary-hover: #0a5f75;
+  --primary-soft: rgba(10, 112, 137, 0.12);
+  --cyan: #0a5f75;
+  --cyan-soft: rgba(10, 112, 137, 0.14);
+  --accent-gradient: linear-gradient(135deg, #0a778e 0%, #0a6c85 100%);
   --on-accent: #ffffff;
+  --orange: #f59b2b;
 
   /* Legacy aliases so existing rules pick up the new palette */
   --amber: var(--primary-hover);
@@ -36,8 +37,8 @@
   --teal-soft: var(--cyan-soft);
 
   /* Status */
-  --ok: #34d399;
-  --ok-soft: rgba(52, 211, 153, 0.12);
+  --ok: #0b6b4b;
+  --ok-soft: rgba(11, 107, 75, 0.1);
 
   /* Type */
   --font-display: 'Space Grotesk', 'Inter', sans-serif;
@@ -47,10 +48,10 @@
   /* Shape / motion */
   --radius: 16px;
   --radius-sm: 10px;
-  --shadow-sm: 0 1px 2px rgba(2, 6, 23, 0.35), 0 1px 1px rgba(2, 6, 23, 0.2);
-  --shadow-card: 0 1px 2px rgba(2, 6, 23, 0.4), 0 8px 24px -8px rgba(2, 6, 23, 0.5);
-  --shadow-hover: 0 2px 4px rgba(2, 6, 23, 0.4), 0 16px 36px -12px rgba(2, 6, 23, 0.65);
-  --shadow-pop: 0 24px 56px -16px rgba(2, 6, 23, 0.7);
+  --shadow-sm: 0 1px 2px rgba(10, 58, 74, 0.12), 0 1px 1px rgba(10, 58, 74, 0.07);
+  --shadow-card: 0 1px 2px rgba(10, 58, 74, 0.14), 0 8px 24px -8px rgba(10, 58, 74, 0.17);
+  --shadow-hover: 0 2px 4px rgba(10, 58, 74, 0.14), 0 16px 36px -12px rgba(10, 58, 74, 0.23);
+  --shadow-pop: 0 24px 56px -16px rgba(10, 58, 74, 0.24);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -81,8 +82,9 @@ body {
   font-family: var(--font-body);
   color: var(--text);
   background:
-    radial-gradient(circle at 10% -10%, rgba(99, 102, 241, 0.14), transparent 38rem),
-    radial-gradient(circle at 100% 8%, rgba(56, 189, 248, 0.09), transparent 34rem),
+    radial-gradient(circle at 10% -10%, rgba(10, 112, 137, 0.14), transparent 38rem),
+    radial-gradient(circle at 100% 8%, rgba(245, 155, 43, 0.08), transparent 34rem),
+    linear-gradient(135deg, #d1e6ef 0%, #d8eaf8 55%, #e0dede 100%) fixed,
     var(--bg);
   -webkit-font-smoothing: antialiased;
   line-height: 1.5;
@@ -115,7 +117,7 @@ a {
 }
 
 .card {
-  background: linear-gradient(180deg, var(--surface) 0%, #111a2e 100%);
+  background: linear-gradient(180deg, var(--surface) 0%, #fbfdfe 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
@@ -174,11 +176,11 @@ a {
 .btn-primary {
   background: var(--accent-gradient);
   color: var(--on-accent);
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4), 0 8px 20px -8px rgba(99, 102, 241, 0.6);
+  box-shadow: 0 1px 2px rgba(10, 58, 74, 0.14), 0 8px 20px -8px rgba(10, 112, 137, 0.6);
 }
 
 .btn-primary:hover {
-  box-shadow: 0 1px 2px rgba(2, 6, 23, 0.4), 0 12px 26px -8px rgba(99, 102, 241, 0.7);
+  box-shadow: 0 1px 2px rgba(10, 58, 74, 0.14), 0 12px 26px -8px rgba(10, 112, 137, 0.7);
   filter: brightness(1.08);
 }
 

@@ -20,22 +20,24 @@ interface SkillGroup {
 interface Project {
   title: string;
   subtitle: string;
-  image: string;
-  status: string;
-  description: string;
+  image?: string;
+  role: string;
+  points: string[];
   tech: string[];
 }
 
 interface Experience {
   role: string;
   company: string;
-  client: string;
   period: string;
+  points: string[];
 }
 
 interface Education {
   degree: string;
   university: string;
+  year: string;
+  score: string;
 }
 
 interface Language {
@@ -53,16 +55,13 @@ interface Language {
 export class AppComponent implements AfterViewInit, OnDestroy {
   profile = {
     name: 'Rakesh Dhobila',
-    // role: 'Angular | Node | MEAN Stack Developer',
-    role: 'Angular | Frontend Engineer | Node.js | MongoDB',
-    subtitle: 'Angular • TypeScript',
+    role: 'Angular Developer | MEAN Stack Developer | Healthcare IT',
     location: 'Hyderabad, India',
     email: 'rakeshdhobila006@gmail.com',
-    // website: 'https://lnkd.in/dursZpFf',
     website: 'https://lnkd.in/ghK3yN3Q',
     phone: '+91 8639822946',
     whatsapp: 'https://wa.me/918639822946',
-    photo: 'assets/rakesh_passphoto.png',
+    photo: 'assets/rakesh-photo.jpg',
     resume: 'assets/Resume.pdf',
     coverLetter: 'assets/Cover_Letter.pdf'
   };
@@ -100,96 +99,113 @@ export class AppComponent implements AfterViewInit, OnDestroy {
   /** Lines rendered inside the hero "code editor" panel — the page's signature element. */
   terminalLines = [
     { key: 'const', text: "developer.name = 'Rakesh Dhobila';" },
-    { key: 'const', text: "developer.stack = ['Angular', 'TypeScript', 'JavaScript', 'Node.js', 'MongoDB'];" },
-    { key: 'const', text: 'developer.experience = "3+ years";' },
+    { key: 'const', text: "developer.stack = ['Angular', 'TypeScript', 'JavaScript', 'Node.js', 'Express.js', 'MongoDB'];" },
+    { key: 'const', text: 'developer.experience = "3.7 years";' },
     { key: 'fn', text: 'developer.buildSomethingGreat();' }
   ];
 
-  techIcons = ['Angular', 'TypeScript', 'Node.js', 'MongoDB', 'jQuery', 'HTML5', 'CSS3', 'JavaScript', 'REST APIs'];
+  techIcons = ['Angular', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'RxJS', 'HTML5', 'SCSS', 'JavaScript', 'REST APIs'];
 
   summaryPoints = [
-    '3+ years of professional experience in front end web application development using Angular, TypeScript, HTML5, CSS3, SCSS, Bootstrap, and RxJS.',
-    'Strong expertise in Angular, TypeScript, RxJS, HTML5, CSS3, Bootstrap, PrimeNG, and building scalable, maintainable frontend applications.',
-    'Hands-on experience in backend development using Node.js, Express.js, and MongoDB to build RESTful APIs and server-side applications.',
-    'Experience in designing, developing, and consuming RESTful APIs using Node.js and Express.js.',
-    'Hands-on experience with MongoDB, including schema design, CRUD operations, queries, and aggregation pipelines.',
-    'Good experience integrating Angular applications with back end APIs using HttpClient, services, and RxJS.',
-    'Strong understanding of Angular concepts such as components, modules, routing, lazy loading, reactive forms, directives, pipes, dependency injection, and state management.',
-    'Experience in improving application performance through code optimization, lazy loading, efficient change detection, and responsive UI development.',
-    'Worked on debugging, troubleshooting, and resolving issues across front end, back end, and database layers.',
-    'Hands-on experience with Git, GitHub, and GitLab for version control and collaborative development.',
-    'Experience using Postman for API development, testing, and validation.',
-    'Recognized for delivering enterprise and government digital transformation projects with clean, reusable, and maintainable code following industry best practices.'
+    'Angular Developer and MEAN Stack Developer with 3.7 years of experience in Healthcare IT, building enterprise healthcare applications.',
+    'Hands-on expertise in Angular, TypeScript, RxJS, Reactive Forms, Route Guards, Angular Material, PrimeNG, Bootstrap, REST API integration and JWT authentication.',
+    "Primary front-end developer across multiple modules of India's Ayushman Bharat Digital Mission (ABDM), including ABHA, HFR, HPR, NHCX and EMR.",
+    'Experienced in developing backend APIs with Node.js, Express.js, MongoDB and Mongoose and delivering production-ready features in Agile teams.'
   ];
 
   skills: SkillGroup[] = [
     {
       title: 'Frontend',
-      items: ['Angular', 'TypeScript', 'RxJS', 'Signals', 'JavaScript', 'HTML5', 'CSS3', 'SCSS', 'Bootstrap', 'PrimeNG']
+      items: ['Angular', 'TypeScript', 'JavaScript (ES6+)', 'RxJS', 'Reactive Forms', 'Route Guards', 'Reusable Components', 'HTML5', 'CSS3', 'SCSS', 'Responsive Web Design']
     },
-    {
-      title: 'Backend',
-      items: ['Node.js', 'REST API']
-    },
-    {
-      title: 'Database & Cloud',
-      items: ['MongoDB', 'Query Optimization']
-    },
-    {
-      title: 'Security & Tools',
-      items: ['JWT', 'OAuth', 'Git', 'Postman', 'PowerShell', 'Swagger']
-    }
+    { title: 'UI Libraries', items: ['Angular Material', 'PrimeNG', 'Bootstrap'] },
+    { title: 'Backend & Database', items: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'REST API Development'] },
+    { title: 'APIs & Security', items: ['REST APIs', 'API Integration', 'JWT Authentication', 'Swagger', 'Postman'] },
+    { title: 'Tools & Practices', items: ['Git', 'GitHub', 'CI/CD', 'VS Code', 'Code Reviews', 'Unit Testing', 'Debugging', 'Production Deployments'] }
   ];
 
   achievements = [
-    'Delivered multiple enterprise applications with improved user experience and faster business processing.',
-    'Received appreciation certificates from clients and project stakeholders.'
+    'Contributed to an NHA/ABDM-certified ABHA digital healthcare solution used under a national government initiative.',
+    'Delivered Angular functionality across ABDM modules including ABHA, HFR, HPR, NHCX and EMR.'
   ];
 
   education: Education[] = [
-    { degree: 'M.Sc Computer Science', university: 'Satavahana University' },
-    { degree: 'B.Sc Computer Science', university: 'Satavahana University' }
+    { degree: 'M.Sc. in Computer Science', university: 'University College of Science, Satavahana University', year: '2020', score: '72%' },
+    { degree: 'B.Sc. in Mathematics, Physics and Computer Science', university: 'Chanakya Degree and PG College, Satavahana University', year: '2018', score: '60%' }
   ];
 
   languages: Language[] = [
-    { name: 'Telugu', level: 'Native Speaker' },
     { name: 'English', level: 'Professional' },
-    { name: 'Hindi', level: 'Professional' }
+    { name: 'Telugu', level: 'Native' },
+    { name: 'Hindi', level: 'Working Proficiency' }
   ];
-
-  hobbies = ['Net Browsing', 'Cooking', 'Playing Games'];
 
   projects: Project[] = [
     {
-      title: 'Digital Healthcare Services',
-      subtitle: 'ABDM integrated healthcare platform',
-      image: 'assets/abha1.png',
-      status: 'Current',
-      description: 'Developed a healthcare portal for ABHA, HFR, HPR, and EMR OP/IP modules. The application supports patient registration, digital health profile management, healthcare professional and facility records, outpatient visits, inpatient admission, clinical records, prescriptions, and discharge summary workflows.',
-      tech: ['Angular', 'TypeScript', 'JavaScript', 'REST API', 'Node.js', 'MongoDB']
+      title: 'ABHA - Ayushman Bharat Health Account (M1, M2, M3)',
+      subtitle: 'NHA / ABDM',
+      role: 'MEAN Stack Developer',
+      image: 'assets/Suv_Technosoft.png',
+      points: [
+        'Delivered three milestone releases (M1, M2, M3) for the ABHA module under the national ABDM initiative.',
+        'Built Angular workflows for health account creation, linking and management, with responsive interfaces following NHA design guidelines.',
+        'Developed Node.js and Express.js REST APIs with MongoDB to support these workflows.',
+        'Contributed to an NHA/ABDM-certified ABHA solution in collaboration with backend and QA teams.'
+      ],
+      tech: ['Angular', 'TypeScript', 'RxJS', 'Node.js', 'Express.js', 'MongoDB', 'Angular Material', 'Bootstrap', 'REST APIs']
     },
     {
-      title: 'Workflow Approval System',
-      subtitle: 'ABDM approval',
-      image: 'assets/Suv_Technosoft.png',
-      status: 'Completed',
-      description: 'Received the official Integration Completion Certificate from the National Health Authority (NHA) for successfully implementing the Ayushman Bharat Digital Mission (ABDM) M1, M2 & M3 milestones while contributing to enterprise healthcare solutions.',
-      tech: ['Angular', 'TypeScript', 'JavaScript', 'REST API', 'Node.js', 'MongoDB']
+      title: 'HFR & HPR - Health Facility / Health Professional Registry',
+      subtitle: 'NHA / ABDM',
+      role: 'MEAN Stack Developer',
+      image: 'assets/HPR_HFR.png',
+      points: [
+        'Developed Health Facility Registry modules for hospital and clinic registration and Health Professional Registry screens for professional onboarding.',
+        'Implemented dynamic forms, validation rules and multi-step workflows using Angular Reactive Forms.',
+        'Developed Node.js and Express.js REST APIs with MongoDB for registration and onboarding.'
+      ],
+      tech: ['Angular', 'TypeScript', 'Reactive Forms', 'Node.js', 'Express.js', 'MongoDB', 'Angular Material', 'REST APIs']
+    },
+    {
+      title: 'NHCX - National Health Claims Exchange',
+      subtitle: 'NHA / ABDM',
+      role: 'MEAN Stack Developer (API Integration)',
+      image: 'assets/NHCX.jpeg',
+      points: [
+        'Integrated NHCX APIs for health insurance claim submission, adjudication and status tracking within Angular applications.',
+        'Developed Angular and Node.js service layers to process FHIR-based payloads.',
+        'Performed end-to-end testing of claims workflows across multiple insurance payer integrations.'
+      ],
+      tech: ['Angular', 'TypeScript', 'Node.js', 'Express.js', 'MongoDB', 'FHIR', 'REST APIs']
+    },
+    {
+      title: 'EMR - Electronic Medical Records',
+      subtitle: 'Inpatient and Outpatient',
+      role: 'Angular Developer',
+      image: 'assets/SoftHealth_EMR.png',
+      points: [
+        'Developed Angular modules for inpatient and outpatient electronic medical record workflows.',
+        'Built features for patient registration, appointment scheduling, clinical notes, prescriptions and discharge summaries.',
+        'Applied reusable component architecture and Angular best practices to support maintainable applications.'
+      ],
+      tech: ['Angular', 'TypeScript', 'RxJS', 'Angular Material', 'PrimeNG', 'REST APIs']
     }
   ];
 
   experiences: Experience[] = [
     {
-      role: 'MEAN Stack Developer',
-      company: 'Suvarna Technosoft Pvt Ltd (SoftHealth India Pvt Ltd.)',
-      client: 'ABDM Digital Healthcare Services Portal',
-      period: 'May 2025 - Present'
-    },
-    {
-      role: 'Angular Developer',
-      company: 'Suvarna Technosoft Pvt Ltd (SoftHealth India Pvt Ltd.)',
-      client: 'ABDM Digital Healthcare Services Portal',
-      period: 'May 2023 - Present'
+      role: 'Angular Developer / MEAN Stack Developer',
+      company: 'Suvarna Technosoft Pvt Ltd (SoftHealth India Pvt Ltd.) | Hyderabad, India | Healthcare IT',
+      period: 'May 2023 - Dec 2026',
+      points: [
+        'Serve as the primary front-end developer for large-scale Angular applications supporting multiple modules of the national Ayushman Bharat Digital Mission (ABDM).',
+        'Develop reusable Angular components, Reactive Forms, Route Guards and responsive user interfaces using Angular Material, PrimeNG, Bootstrap, HTML5, CSS3 and SCSS.',
+        'Integrate REST APIs and NHCX FHIR-based APIs across Angular and Node.js applications to support reliable front-end and back-end data exchange.',
+        'Build backend APIs with Node.js, Express.js, MongoDB and Mongoose to deliver application features end to end.',
+        'Implement JWT-based authentication and state-driven UI patterns for secure, maintainable applications.',
+        'Contribute to Agile/Scrum ceremonies, code reviews, debugging, unit testing and production deployments.',
+        'Collaborate with QA, backend and business teams to deliver production-ready healthcare applications.'
+      ]
     }
   ];
 
@@ -209,7 +225,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0, rootMargin: '0px 0px -60px 0px' }
     );
 
     this.revealElements.forEach((el) => this.observer?.observe(el.nativeElement));
@@ -285,10 +301,12 @@ export class AppComponent implements AfterViewInit, OnDestroy {
     this.showBackToTop = scrollTop > 480;
 
     let current = this.navLinks[0].id;
+    let closestTop = -Infinity;
     for (const link of this.navLinks) {
-      const section = document.getElementById(link.id);
-      if (section && section.getBoundingClientRect().top <= 140) {
+      const top = document.getElementById(link.id)?.getBoundingClientRect().top;
+      if (top !== undefined && top <= 140 && top > closestTop) {
         current = link.id;
+        closestTop = top;
       }
     }
     this.activeSection = current;

@@ -25,9 +25,6 @@
       <div class="identity-row">
         <div class="identity-photo hover-preview">
           <img [src]="profile.photo" [alt]="profile.name + ' profile photo'" class="identity-img">
-          <!-- <div class="preview-pop photo-pop">
-            <img [src]="profile.photo" [alt]="profile.name + ' — full profile photo'">
-          </div> -->
         </div>
         <div class="identity-text">
           <h1>{{ profile.name }}</h1>
@@ -35,9 +32,9 @@
         </div>
       </div>
 
-      <span class="availability-badge"><span class="pulse-dot"></span>Available for New Opportunities</span>
+      <span class="availability-badge"><span class="pulse-dot"></span>Immediate Joiner</span>
 
-      <p class="hero-lede">Building scalable, accessible, enterprise-grade applications with Angular, TypeScript, JavaScript, Node.js and MongoDB — contributing to ABDM-focused healthcare solutions at my current organization.</p>
+      <p class="hero-lede">Building scalable, accessible, enterprise-grade applications with Angular, TypeScript, Node.js, Express.js and MongoDB, with 3.7 years of experience on ABDM healthcare solutions.</p>
 
       <div class="hero-actions">
         <a class="btn btn-primary" target="_blank" [href]="profile.resume">Resume</a>
@@ -106,22 +103,16 @@
 
       <div class="project-list">
         <article class="project-card" *ngFor="let project of projects">
-          <div class="project-status-row" [class.is-current]="project.status === 'Current'" [class.is-completed]="project.status === 'Completed'">
-            <span class="status-dot"></span>
-            <span class="status-text">{{ project.status }}</span>
-          </div>
-
-          <div class="project-media">
-            <div class="browser-chrome">
-              <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
-            </div>
+          <div class="project-media" *ngIf="project.image">
             <img [src]="project.image" [alt]="project.title + ' screenshot'">
           </div>
 
           <div class="project-body">
             <h3>{{ project.title }}</h3>
-            <p class="project-subtitle">{{ project.subtitle }}</p>
-            <p class="project-description">{{ project.description }}</p>
+            <p class="project-subtitle">{{ project.subtitle }} · Role: {{ project.role }}</p>
+            <ul class="summary-list">
+              <li *ngFor="let point of project.points">{{ point }}</li>
+            </ul>
             <div class="chips">
               <span *ngFor="let tech of project.tech">{{ tech }}</span>
             </div>
@@ -143,7 +134,9 @@
               <span class="timeline-period">{{ exp.period }}</span>
             </div>
             <strong>{{ exp.company }}</strong>
-            <p>Client: {{ exp.client }}</p>
+            <ul class="summary-list">
+              <li *ngFor="let point of exp.points">{{ point }}</li>
+            </ul>
           </div>
         </article>
       </div>
@@ -217,6 +210,7 @@
       <div class="education-item" *ngFor="let edu of education">
         <strong>{{ edu.degree }}</strong>
         <span>{{ edu.university }}</span>
+        <span>{{ edu.year }} · {{ edu.score }}</span>
       </div>
     </article>
 
@@ -228,12 +222,6 @@
       </div>
     </article>
 
-    <article class="card sidebar-card reveal" #revealEl>
-      <h3 class="sidebar-title">Hobbies &amp; Interests</h3>
-      <div class="chips">
-        <span *ngFor="let hobby of hobbies">{{ hobby }}</span>
-      </div>
-    </article>
   </aside>
 </main>
 
