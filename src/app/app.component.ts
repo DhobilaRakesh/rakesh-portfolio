@@ -24,6 +24,7 @@ interface Project {
   role: string;
   points: string[];
   tech: string[];
+  expanded?: boolean;
 }
 
 interface Experience {

@@ -1124,3 +1124,44 @@ a.contact-value:hover {
 .timeline-card .summary-list {
   margin-top: 14px;
 }
+
+/* Mobile: full-screen menu and compact project cards */
+.project-more {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  /* backdrop-filter would trap the fixed menu inside the 68px top bar */
+  .topnav {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .nav-links {
+    visibility: hidden;
+    transition: transform 0.3s var(--ease), visibility 0.3s;
+  }
+
+  .topnav.open .nav-links {
+    visibility: visible;
+  }
+
+  .project-media img {
+    height: 170px;
+  }
+
+  .project-body {
+    padding: 16px;
+  }
+
+  .project-card:not(.expanded) .summary-list li:not(:first-child),
+  .project-card:not(.expanded) .chips {
+    display: none;
+  }
+
+  .project-more {
+    display: flex;
+    width: 100%;
+    margin-top: 14px;
+  }
+}

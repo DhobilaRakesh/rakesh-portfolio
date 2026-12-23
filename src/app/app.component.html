@@ -102,7 +102,7 @@
       <h2 class="section-title">Major Projects</h2>
 
       <div class="project-list">
-        <article class="project-card" *ngFor="let project of projects">
+        <article class="project-card" *ngFor="let project of projects" [class.expanded]="project.expanded">
           <div class="project-media" *ngIf="project.image">
             <img [src]="project.image" [alt]="project.title + ' screenshot'">
           </div>
@@ -116,6 +116,8 @@
             <div class="chips">
               <span *ngFor="let tech of project.tech">{{ tech }}</span>
             </div>
+            <button type="button" class="btn btn-outline project-more" [attr.aria-expanded]="!!project.expanded"
+              (click)="project.expanded = !project.expanded">{{ project.expanded ? 'Show less' : 'View details' }}</button>
           </div>
         </article>
       </div>
